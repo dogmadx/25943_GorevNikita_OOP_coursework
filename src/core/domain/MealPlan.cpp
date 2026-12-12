@@ -65,6 +65,15 @@ namespace planner {
             return entries.erase({date, meal}) != 0;
         }
 
+        bool MealPlan::usesRecipe(int recipeId) const {
+            for (const auto& [slot, entry] : entries) {
+                if (entry.recipeId == recipeId) {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         std::vector<MealEntry> MealPlan::getEntries(const std::string& startDate,
                                                    const std::string& endDate) const {
             if (!isValidDate(startDate) || !isValidDate(endDate) || startDate > endDate) {

@@ -18,6 +18,7 @@ namespace planner {
             void setEntry(MealEntry entry);
             std::optional<MealEntry> getEntry(const std::string& date, MealType meal) const;
             bool removeEntry(const std::string& date, MealType meal);
+            bool usesRecipe(int recipeId) const;
 
             // includes both dates
             std::vector<MealEntry> getEntries(const std::string& startDate,
