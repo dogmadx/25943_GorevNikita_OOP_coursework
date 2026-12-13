@@ -12,12 +12,13 @@ if(NOT TARGET GTest::gtest_main)
 endif()
 
 add_executable(mealplanner_tests
+    JsonPlannerRepositoryTest.cpp
     MealPlanTest.cpp
     MealPlannerServiceTest.cpp
     RecipeCatalogTest.cpp
     ShoppingListBuilderTest.cpp
 )
-target_link_libraries(mealplanner_tests PRIVATE mealplanner_core GTest::gtest_main)
+target_link_libraries(mealplanner_tests PRIVATE mealplanner_storage GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(mealplanner_tests)
