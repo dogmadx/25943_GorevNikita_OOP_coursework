@@ -24,12 +24,9 @@ target_link_libraries(mealplanner_storage PUBLIC mealplanner_core PRIVATE PkgCon
 
 option(MEALPLANNER_BUILD_UI "Build the Qt Widgets app" ON)
 if(MEALPLANNER_BUILD_UI)
-    find_package(Qt6 QUIET COMPONENTS Widgets)
-    if(TARGET Qt6::Widgets)
-        add_subdirectory(src/app)
-    else()
-        message(STATUS "Qt 6 Widgets was not found. Set CMAKE_PREFIX_PATH to the Qt installation to build the app.")
-    endif()
+    list(APPEND CMAKE_PREFIX_PATH "${PROJECT_SOURCE_DIR}/build-qt-sdk")
+    find_package(Qt6 REQUIRED COMPONENTS Widgets)
+    add_subdirectory(src/app)
 endif()
 
 option(BUILD_TESTING "Build the GoogleTest suite" OFF)
